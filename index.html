@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hai's Baseball Story</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-cream: #FFF8F0;
+            --bg-sand: #FFE5D0;
+            --accent-orange: #FF6B35;
+            --accent-red: #E63946;
+            --accent-blue: #457B9D;
+            --accent-navy: #1D3557;
+            --accent-yellow: #FFD166;
+            --text-dark: #1a1a1a;
+            --text-gray: #6b6b6b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 25px;
+            height: 25px;
+            border: 3px solid var(--accent-orange);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.15s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+
+        .cursor-trail {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.4s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-sand) 100%);
+            overflow: hidden;
+        }
+
+        .hero-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-blue);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            bottom: -50px;
+            left: -50px;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            top: 50%;
+            left: 10%;
+            animation: float 18s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .hero-label {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: var(--accent-orange);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            animation: slideDown 1s ease;
+        }
+
+        .hero-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(6rem, 20vw, 15rem);
+            line-height: 0.9;
+            background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-orange) 50%, var(--accent-yellow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            animation: slideUp 1.2s ease;
+            letter-spacing: -5px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            animation: slideUp 1.4s ease;
+            line-height: 1.4;
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            gap: 1rem;
+            background: white;
+            padding: 0.8rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .lang-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            background: transparent;
+            color: var(--text-gray);
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-orange);
+            color: white;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-hint span {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-gray);
+        }
+
+        .scroll-hint::after {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--accent-orange);
+        }
+
+        /* Story Section */
+        .story-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .story-block {
+            margin: 8rem 0;
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .story-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Layout Variations */
+        .layout-1 {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .layout-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .layout-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .layout-4 {
+            display: grid;
+            grid-template-columns: 0.8fr 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .layout-5 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Image Styles */
+        .img-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: all 0.5s ease;
+        }
+
+        .img-container:hover {
+            transform: scale(1.02) rotate(-1deg);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+        }
+
+        .img-large {
+            height: 600px;
+        }
+
+        .img-medium {
+            height: 450px;
+        }
+
+        .img-small {
+            height: 350px;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .img-container:hover img {
+            transform: scale(1.1);
+        }
+
+        .img-label {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: var(--accent-orange);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            z-index: 2;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.4);
+        }
+
+        /* Content Styles */
+        .content-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .content-box::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red), var(--accent-blue));
+            border-radius: 35px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .content-box:hover::before {
+            opacity: 0.15;
+        }
+
+        .story-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .story-tag {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: var(--text-dark);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .story-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--accent-navy);
+            letter-spacing: 1px;
+        }
+
+        .story-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--accent-navy);
+            padding: 8rem 2rem;
+            margin: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.05;
+        }
+
+        .stats-bg::before {
+            content: '⚾';
+            position: absolute;
+            font-size: 30rem;
+            top: -5rem;
+            right: -5rem;
+            transform: rotate(-15deg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: var(--accent-orange);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: var(--accent-yellow);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 6rem 0;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            padding: 3rem;
+            border-radius: 30px;
+            color: white;
+            box-shadow: 0 20px 60px rgba(255,107,53,0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '🏆';
+            position: absolute;
+            font-size: 15rem;
+            top: -4rem;
+            right: -4rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 30px 80px rgba(255,107,53,0.5);
+        }
+
+        .achievement-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .achievement-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: var(--accent-blue);
+            padding: 6rem 2rem;
+            margin: 8rem 0;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            color: white;
+            max-width: 1200px;
+            margin: 0 auto;
+            line-height: 1.3;
+            letter-spacing: 1px;
+        }
+
+        .quote-author {
+            font-size: 1.3rem;
+            color: var(--accent-yellow);
+            margin-top: 2rem;
+            font-weight: 700;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 6rem 0;
+        }
+
+        .gallery-item {
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2) rotate(2deg);
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            height: 450px;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 2;
+            height: 450px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--accent-navy);
+            padding: 6rem 2rem 3rem;
+            color: white;
+            text-align: center;
+        }
+
+        .footer-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .social-link:hover {
+            background: var(--accent-orange);
+            transform: translateY(-10px) rotate(10deg);
+            border-color: var(--accent-yellow);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+
+        /* Language Toggle */
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+
+        /* Scroll Progress */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-orange), var(--accent-red), var(--accent-yellow));
+            z-index: 10000;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .layout-1, .layout-2, .layout-4, .layout-5 {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .story-block {
+                margin: 5rem 0;
+            }
+
+            .content-box {
+                padding: 2rem;
+            }
+
+            .img-large, .img-medium {
+                height: 350px;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-label">HEY, I'M</div>
+            <h1 class="hero-name">HAI</h1>
+            <p class="hero-subtitle lang-content en active">
+                Baseball Player · Second Baseman · Catcher<br>
+                Where Passion Meets Discipline
+            </p>
+            <p class="hero-subtitle lang-content vi">
+                Cầu Thủ Bóng Chày · Second Baseman · Catcher<br>
+                Nơi Đam Mê Gặp Kỷ Luật
+            </p>
+            <div class="lang-toggle">
+                <button class="lang-btn active" onclick="switchLanguage('en')">ENGLISH</button>
+                <button class="lang-btn" onclick="switchLanguage('vi')">TIẾNG VIỆT</button>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>SCROLL</span>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <div class="story-container">
+        <!-- Block 1 -->
+        <div class="story-block layout-1">
+            <div class="img-container img-large">
+                <div class="img-label">01</div>
+                <img src="Tran The Hai anh hap core/1.jpg" alt="First Encounter">
+            </div>
+            <div class="content-box">
+                <span class="story-tag lang-content en active">THE SPARK</span>
+                <span class="story-tag lang-content vi">TIA LỬA</span>
+                <h2 class="story-title lang-content en active">It Started With A Fastball</h2>
+                <h2 class="story-title lang-content vi">Bắt Đầu Từ Một Cú Fastball</h2>
+                <p class="story-text lang-content en active">
+                    I remember watching high school seniors throwing that hardball back and forth. The intensity in their eyes, the precision in every movement. That's when I knew-this wasn't just a sport, this was art in motion.
+                </p>
+                <p class="story-text lang-content vi">
+                    Tôi nhớ khi xem các anh chị cấp 3 ném quả bóng cứng qua lại. Sự mãnh liệt trong ánh mắt họ, độ chính xác trong mọi động tác. Đó là lúc tôi biết-đây không chỉ là một môn thể thao, đây là nghệ thuật đang chuyển động.
+                </p>
+            </div>
+        </div>
+
+        <!-- Block 2 -->
+        <div class="story-block layout-2">
+            <div class="content-box">
+                <div class="story-number">02</div>
+                <span class="story-tag lang-content en active">POWER</span>
+                <span class="story-tag lang-content vi">SỨC MẠNH</span>
+                <h2 class="story-title lang-content en active">The Body Is A Machine</h2>
+                <h2 class="story-title lang-content vi">Cơ Thể Là Cỗ Máy</h2>
+                <p class="story-text lang-content en active">
+                    Baseball demands everything. Your legs drive the power, your core transfers it, your arms release it. Every muscle works in perfect harmony to create that 100 mph fastball or that 450-foot home run.
+                </p>
+                <p class="story-text lang-content vi">
+                    Bóng chày đòi hỏi tất cả. Chân tạo sức mạnh, thân truyền tải, tay giải phóng. Mọi cơ bắp làm việc hài hòa hoàn hảo để tạo nên cú ném 100 dặm/giờ hay cú homerun 450 feet.
+                </p>
+            </div>
+            <div>
+                <div class="img-container img-medium" style="margin-bottom: 2rem;">
+                    <img src="Tran The Hai anh hap core/17.jpg" alt="Skills">
+                </div>
+                <div class="img-container img-small">
+                    <img src="Tran The Hai anh hap core/22.jpg" alt="Training">
+                </div>
+            </div>
+        </div>
+
+        <!-- Block 3 -->
+        <div class="story-block layout-4">
+            <div class="content-box">
+                <div class="story-number">03</div>
+                <span class="story-tag lang-content en active">DEFENSE</span>
+                <span class="story-tag lang-content vi">PHÒNG THỦ</span>
+                <h2 class="story-title lang-content en active">2 Seconds To Glory</h2>
+                <h2 class="story-title lang-content vi">2 Giây Đến Vinh Quang</h2>
+            </div>
+            <div class="img-container img-medium">
+                <img src="Tran The Hai anh hap core/14.jpg" alt="Defense">
+            </div>
+            <div class="content-box">
+                <p class="story-text lang-content en active">
+                    Less than 2 seconds. That's all you have from the moment the ball leaves the bat. Catch. Think. Throw. Get the out. In those split seconds, champions are made.
+                </p>
+                <p class="story-text lang-content vi">
+                    Chưa đầy 2 giây. Đó là tất cả thời gian từ lúc bóng rời gậy. Bắt. Suy nghĩ. Ném. Loại cầu thủ. Trong những tích tắc đó, nhà vô địch được tạo nên.
+                </p>
+            </div>
+        </div>
+
+        <!-- Block 4 -->
+        <div class="story-block layout-3">
+            <div class="img-container img-large">
+                <div class="img-label">04</div>
+                <img src="Tran The Hai anh hap core/19.jpg" alt="Positions">
+            </div>
+            <div class="content-box">
+                <span class="story-tag lang-content en active">MY POSITIONS</span>
+                <span class="story-tag lang-content vi">VỊ TRÍ CỦA TÔI</span>
+                <h2 class="story-title lang-content en active">Catcher & Second Base: The Commanders</h2>
+                <h2 class="story-title lang-content vi">Catcher & Second Base: Những Người Chỉ Huy</h2>
+                <p class="story-text lang-content en active">
+                    As a catcher, I'm the only one facing the entire field. I see everything, I direct everyone. At second base, I'm the pivot-the connection between defense and momentum. Both positions taught me leadership isn't about being the loudest, it's about being the most aware.
+                </p>
+                <p class="story-text lang-content vi">
+                    Là catcher, tôi là người duy nhất nhìn thấy toàn bộ sân. Tôi thấy mọi thứ, tôi chỉ đạo mọi người. Ở second base, tôi là trục xoay-kết nối giữa phòng thủ và động lực. Cả hai vị trí dạy tôi khả năng lãnh đạo không phải về việc to tiếng nhất, mà là nhận thức nhất.
+                </p>
+            </div>
+        </div>
+
+        <!-- Block 5 -->
+        <div class="story-block layout-5">
+            <div class="img-container img-medium">
+                <img src="Tran The Hai anh hap core/25.jpg" alt="Team">
+            </div>
+            <div class="content-box">
+                <div class="story-number">05</div>
+                <span class="story-tag lang-content en active">BROTHERHOOD</span>
+                <span class="story-tag lang-content vi">ANH EM</span>
+                <h2 class="story-title lang-content en active">Phoenix Family</h2>
+                <h2 class="story-title lang-content vi">Gia Đình Phoenix</h2>
+                <p class="story-text lang-content en active">
+                    Hanoi Amsterdam Phoenix isn't just a team name-it's my second family. Nine people, one heartbeat. We rise together, we fall together, we fly together.
+                </p>
+                <p class="story-text lang-content vi">
+                    Hanoi Amsterdam Phoenix không chỉ là tên đội-đó là gia đình thứ hai của tôi. Chín người, một nhịp tim. Chúng tôi cùng đứng dậy, cùng ngã xuống, cùng bay cao.
+                </p>
+            </div>
+        </div>
+
+        <!-- Block 6 -->
+        <div class="story-block layout-1">
+            <div>
+                <div class="img-container img-small" style="margin-bottom: 2rem;">
+                    <img src="Tran The Hai anh hap core/23.jpg" alt="Shohei Ohtani">
+                </div>
+                <div class="img-container img-medium">
+                    <img src="Tran The Hai anh hap core/18.jpg" alt="WBC">
+                </div>
+            </div>
+            <div class="content-box">
+                <div class="story-number">06</div>
+                <span class="story-tag lang-content en active">INSPIRATION</span>
+                <span class="story-tag lang-content vi">CẢM HỨNG</span>
+                <h2 class="story-title lang-content en active">The Ohtani Effect</h2>
+                <h2 class="story-title lang-content vi">Hiệu Ứng Ohtani</h2>
+                <p class="story-text lang-content en active">
+                    Shohei Ohtani showed the world that limits are just illusions. When he struck out Mike Trout in the WBC 2023 finals with that perfect slider, he didn't just win a game-he proved that Asian baseball belongs on the world stage. He's my reminder to never stop pushing boundaries.
+                </p>
+                <p class="story-text lang-content vi">
+                    Shohei Ohtani cho thế giới thấy rằng giới hạn chỉ là ảo tưởng. Khi anh strike out Mike Trout ở chung kết WBC 2023 với cú slider hoàn hảo, anh không chỉ thắng trận đấu-anh chứng minh rằng bóng chày Châu Á thuộc về sân khấu thế giới. Anh là lời nhắc nhở để tôi không bao giờ ngừng phá vỡ ranh giới.
+                </p>
+            </div>
+        </div>
+
+        <!-- Block 7 -->
+        <div class="story-block layout-2">
+            <div class="content-box">
+                <div class="story-number">07</div>
+                <span class="story-tag lang-content en active">DEDICATION</span>
+                <span class="story-tag lang-content vi">KIÊN TRÌ</span>
+                <h2 class="story-title lang-content en active">Lunchtime Warriors</h2>
+                <h2 class="story-title lang-content vi">Chiến Binh Giờ Trưa</h2>
+                <p class="story-text lang-content en active">
+                    Math-specialized class. Dense schedule. No free time-except lunch. So that's when I train. Two hours every day, year after year. While others rest, I practice. That's the price of passion, and I pay it gladly.
+                </p>
+                <p class="story-text lang-content vi">
+                    Lớp chuyên toán. Lịch dày đặc. Không có thời gian rảnh-ngoài giờ trưa. Vậy là lúc đó tôi tập. Hai tiếng mỗi tuần, năm này qua năm khác. Khi người khác nghỉ, tôi luyện tập. Đó là cái giá của đam mê, và tôi vui lòng trả.
+                </p>
+            </div>
+            <div class="img-container img-large">
+                <div class="img-label">07</div>
+                <img src="Tran The Hai anh hap core/24.jpg" alt="Training">
+            </div>
+        </div>
+
+        <!-- Block 8 -->
+        <div class="story-block layout-3">
+            <div class="img-container img-large">
+                <img src="Tran The Hai anh hap core/17.jpg" alt="Victory">
+            </div>
+            <div class="content-box">
+                <span class="story-tag lang-content en active">PHILOSOPHY</span>
+                <span class="story-tag lang-content vi">TRIẾT LÝ</span>
+                <h2 class="story-title lang-content en active">More Than A Sport</h2>
+                <h2 class="story-title lang-content vi">Hơn Cả Thể Thao</h2>
+                <p class="story-text lang-content en active">
+                    Baseball taught me discipline when I wanted to quit. It taught me patience when I wanted instant results. It taught me teamwork when I thought I could do it alone. It's not just what I do-it's who I am. This is my way of life.
+                </p>
+                <p class="story-text lang-content vi">
+                    Bóng chày dạy tôi kỷ luật khi tôi muốn bỏ cuộc. Nó dạy tôi kiên nhẫn khi tôi muốn kết quả tức thì. Nó dạy tôi làm việc nhóm khi tôi nghĩ mình có thể làm một mình. Nó không chỉ là những gì tôi làm-nó là con người tôi. Đây là lối sống của tôi.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-bg"></div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">7+</div>
+                <div class="stat-label lang-content en active">YEARS OF PASSION</div>
+                <div class="stat-label lang-content vi">NĂM ĐAM MÊ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2</div>
+                <div class="stat-label lang-content en active">KEY POSITIONS</div>
+                <div class="stat-label lang-content vi">VỊ TRÍ CHÍNH</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">100+</div>
+                <div class="stat-label lang-content en active">HOURS TRAINED</div>
+                <div class="stat-label lang-content vi">GIỜ LUYỆN TẬP</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">∞</div>
+                <div class="stat-label lang-content en active">DREAMS TO CHASE</div>
+                <div class="stat-label lang-content vi">ƯỚC MƠ THEO ĐUỔI</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <div class="story-container">
+        <div class="story-block">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <span class="story-tag lang-content en active">MILESTONES</span>
+                <span class="story-tag lang-content vi">CỘT MỐC</span>
+                <h2 class="story-title" style="font-size: clamp(3rem, 8vw, 6rem); margin: 2rem 0;">
+                    <span class="lang-content en active">Victories</span>
+                    <span class="lang-content vi">Chiến Thắng</span>
+                </h2>
+            </div>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <h3 class="achievement-title">Hanoi Super Base 2025</h3>
+                    <p class="achievement-desc lang-content en active">
+                        Second Place - Proof that hard work and teamwork can take you to the podium. Every practice, every swing, every catch led to this moment.
+                    </p>
+                    <p class="achievement-desc lang-content vi">
+                        Hạng Nhì - Bằng chứng rằng làm việc chăm chỉ và tinh thần đồng đội có thể đưa bạn lên bục vinh quang. Mọi buổi tập, mọi cú đánh, mọi cú bắt đều dẫn đến khoảnh khắc này.
+                    </p>
+                </div>
+                <div class="achievement-card">
+                    <h3 class="achievement-title">The Rising Star 2025</h3>
+                    <p class="achievement-desc lang-content en active">
+                        Third Place - Recognition as an emerging force in Vietnamese baseball. This is just the beginning of the journey.
+                    </p>
+                    <p class="achievement-desc lang-content vi">
+                        Hạng Ba - Được công nhận là một lực lượng mới nổi trong bóng chày Việt Nam. Đây chỉ là khởi đầu của hành trình.
+                    </p>
+                </div>
+                <div class="achievement-card">
+                    <h3 class="achievement-title">Hanoi Amsterdam Phoenix</h3>
+                    <p class="achievement-desc lang-content en active">
+                        Captain Member - Leading defense strategies, building team chemistry, and creating memories that will last forever.
+                    </p>
+                    <p class="achievement-desc lang-content vi">
+                        Thành Viên Cốt Cán - Dẫn dắt chiến lược phòng thủ, xây dựng tinh thần đội, và tạo ra những kỷ niệm mãi mãi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <p class="quote-text lang-content en active">
+            "Baseball is not just a sport-<br>it's a way of life"
+        </p>
+        <p class="quote-text lang-content vi">
+            "Bóng chày không chỉ là thể thao-<br>nó là lối sống"
+        </p>
+        <div class="quote-author">- HAI</div>
+    </section>
+
+    <!-- Gallery -->
+    <div class="story-container">
+        <div class="story-block">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <span class="story-tag lang-content en active">MEMORIES</span>
+                <span class="story-tag lang-content vi">KỶ NIỆM</span>
+                <h2 class="story-title" style="font-size: clamp(3rem, 8vw, 6rem); margin: 2rem 0;">
+                    <span class="lang-content en active">Moments</span>
+                    <span class="lang-content vi">Khoảnh Khắc</span>
+                </h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="Tran The Hai anh hap core/15.jpg" alt="Gallery 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="Tran The Hai anh hap core/22.jpg" alt="Gallery 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="Tran The Hai anh hap core/18.jpg" alt="Gallery 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="Tran The Hai anh hap core/25.jpg" alt="Gallery 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="Tran The Hai anh hap core/3.jpg" alt="Gallery 5">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-name">HAI</div>
+        <p class="footer-tagline lang-content en active">
+            Let's connect and share our passion for the game
+        </p>
+        <p class="footer-tagline lang-content vi">
+            Hãy kết nối và chia sẻ đam mê với trò chơi
+        </p>
+        <div class="social-links">
+            <a href="mailto:thehai294@gmail.com" class="social-link" title="Email">✉</a>
+            <a href="https://www.facebook.com/TheHai.Tr" target="_blank" class="social-link" title="Facebook">f</a>
+            <a href="https://www.instagram.com/theeshairtraanf" target="_blank" class="social-link" title="Instagram">📷</a>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Tran The Hai · Crafted with passion for baseball
+        </div>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const trail = document.querySelector('.cursor-trail');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                trail.style.left = e.clientX + 'px';
+                trail.style.top = e.clientY + 'px';
+            }, 100);
+        });
+
+        // Hover effects
+        const interactiveElements = document.querySelectorAll('button, a, .img-container');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                trail.style.transform = 'translate(-50%, -50%) scale(2)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                trail.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        });
+
+        // Language Toggle
+        function switchLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.lang-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            document.querySelectorAll(`.lang-content.${lang}`).forEach(el => {
+                el.classList.add('active');
+            });
+        }
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.story-block').forEach(block => {
+            observer.observe(block);
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            
+            // Hero parallax
+            const heroShapes = document.querySelectorAll('.shape');
+            heroShapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.1;
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+
+            // Image parallax
+            document.querySelectorAll('.img-container img').forEach(img => {
+                const rect = img.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const offset = (window.innerHeight - rect.top) * 0.1;
+                    img.style.transform = `translateY(${offset}px) scale(1.1)`;
+                }
+            });
+        });
+
+        // Stats Counter Animation
+        const animateCounter = (element, target, duration) => {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + (target === 100 ? '+' : target === 7 ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + (target === 100 ? '+' : target === 7 ? '+' : '');
+                }
+            }, 16);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const value = entry.target.querySelector('.stat-value');
+                    const target = value.textContent === '∞' ? '∞' : parseInt(value.textContent);
+                    if (target !== '∞') {
+                        value.textContent = '0';
+                        animateCounter(value, target, 2000);
+                    }
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+
+        // Gallery Click to Expand
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const overlay = document.createElement('div');
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.95);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    cursor: pointer;
+                    animation: fadeIn 0.3s ease;
+                `;
+                
+                const expandedImg = document.createElement('img');
+                expandedImg.src = img.src;
+                expandedImg.style.cssText = `
+                    max-width: 90%;
+                    max-height: 90vh;
+                    border-radius: 20px;
+                    box-shadow: 0 30px 100px rgba(255,107,53,0.5);
+                `;
+                
+                overlay.appendChild(expandedImg);
+                document.body.appendChild(overlay);
+                
+                overlay.addEventListener('click', () => {
+                    overlay.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => document.body.removeChild(overlay), 300);
+                });
+            });
+        });
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Random color accents on scroll
+        let colorIndex = 0;
+        const colors = ['var(--accent-orange)', 'var(--accent-red)', 'var(--accent-blue)', 'var(--accent-yellow)'];
+        
+        window.addEventListener('scroll', () => {
+            const labels = document.querySelectorAll('.img-label');
+            labels.forEach((label, index) => {
+                if (label.getBoundingClientRect().top < window.innerHeight * 0.8) {
+                    label.style.background = colors[(index + colorIndex) % colors.length];
+                }
+            });
+        });
+
+        setInterval(() => {
+            colorIndex = (colorIndex + 1) % colors.length;
+        }, 3000);
+
+        // Image loading animation
+        document.querySelectorAll('img').forEach(img => {
+            img.style.opacity = '0';
+            img.style.transition = 'opacity 0.6s ease';
+            
+            if (img.complete) {
+                img.style.opacity = '1';
+            } else {
+                img.addEventListener('load', () => {
+                    img.style.opacity = '1';
+                });
+            }
+        });
+
+        // Easter egg: Triple click anywhere
+        let clickCount = 0;
+        let clickTimer;
+        document.addEventListener('click', () => {
+            clickCount++;
+            clearTimeout(clickTimer);
+            
+            if (clickCount === 3) {
+                document.body.style.animation = 'rainbow 3s ease';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                    clickCount = 0;
+                }, 3000);
+            }
+            
+            clickTimer = setTimeout(() => {
+                clickCount = 0;
+            }, 500);
+        });
+
+        const rainbowStyle = document.createElement('style');
+        rainbowStyle.textContent = `
+            @keyframes rainbow {
+                0%, 100% { filter: hue-rotate(0deg); }
+                50% { filter: hue-rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(rainbowStyle);
+
+        // Console art
+        console.log('%c⚾ WELCOME TO HAI\'S WORLD ⚾', 'color: #FF6B35; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);');
+        console.log('%cBuilt with passion, sweat, and countless hours of practice 🔥', 'color: #E63946; font-size: 14px;');
+    </script>
+</body>
+</html>
